@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honey Trick Funnel 🍯</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1 class="glow-text" id="greeting">Loading...</h1>
+    <p class="subtitle">Discover the secret move that leaves her breathless 🍯</p>
+    <!-- spin-to-reveal small text under the header -->
+    <div id="spin-text" class="spin-text" aria-hidden="true">🔥 Unlock Now</div>
+  </header>
+
+  <section class="cta-card">
+    <h2>Unlock Her Sweet Spot 🍑</h2>
+    <p>The #1 G-spot guide men are calling a <strong>“game changer.”</strong><br />Instant digital access. Discreet. Safe.</p>
+    <!-- CTA button now contains span that will spin text -->
+    <button class="dopamine-btn unlock-btn" data-link="#options" aria-label="Tap to unlock">
+      <span class="cta-icon">💥</span>
+      <span class="cta-text spin-target">Tap to Unlock Access</span>
+    </button>
+  </section>
+
+  <div class="countdown-timer" id="fomo-timer" role="timer" aria-live="polite">
+    ⏳ Offer expires in: <span id="timer-text">03:00</span>
+  </div>
+
+  <section class="options" id="options">
+    <h2>Choose Your Experience</h2>
+
+    <div class="option">
+      <h3>📘 Just the Digital Guide</h3>
+      <p>Fast. Effective. Tap once, learn forever.</p>
+      <button class="dopamine-btn unlock-btn" data-link="https://selar.com/77946u9393" aria-label="Get Guide">₦7,999 – Get Guide</button>
+    </div>
+
+    <div class="option">
+      <h3>🧠 Guide + Diagram</h3>
+      <p>Includes diagrams to lock in technique and confidence.</p>
+      <button class="dopamine-btn unlock-btn" data-link="https://selar.com/11e3r578ww" aria-label="Guide plus diagram">₦11,999 – Full Visuals</button>
+    </div>
+
+    <div class="option">
+      <h3>💎 Full Access + Kamasutra eBook</h3>
+      <p>50+ visuals + The Kamasutra. Melt her mind. All night long.</p>
+      <button class="dopamine-btn unlock-btn" data-link="https://selar.com/cb16w0m1ol" aria-label="Full access">₦14,999 – Ultimate Experience</button>
+    </div>
+  </section>
+
+  <!-- 🔥 Sticky Scroll CTA (reveals on scroll) -->
+  <div class="scroll-cta-hidden" id="scrollReveal">
+    <button class="buy-button" onclick="document.querySelector('#options').scrollIntoView({behavior:'smooth'})" aria-label="Ready to melt her mind">
+      🔥 Ready to Melt Her Mind? Tap Here 🍯
+    </button>
+  </div>
+
+  <footer>
+    <p class="footer-text">
+      &copy; 2025 The Honey Trick. Designed to seduce. Engineered to sell.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

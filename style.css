@@ -1,0 +1,226 @@
+/* ===============================
+   🍯 HONEY TRICK FUNNEL – DOPAMINE UI
+   Upgraded with animated UI hooks (no audio)
+   =============================== */
+
+:root{
+  --bg1: #ffedf5;
+  --bg2: #fbe5ff;
+  --accent: #ff1493;
+  --accent-dark: #e01189;
+  --choco: #8B4513;
+  --hotpink: #FF69B4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, "Helvetica Neue", Arial;
+  background: linear-gradient(135deg, var(--bg1) 10%, var(--bg2) 100%);
+  color: #3a2b3f;
+  line-height: 1.5;
+  padding-bottom: 140px;
+  transition: background 1.6s ease;
+}
+
+/* subtle background pulse (very soft, not distracting) */
+@keyframes bgPulse {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.02); }
+  100% { filter: brightness(1); }
+}
+body { animation: bgPulse 12s ease-in-out infinite; }
+
+header {
+  text-align: center;
+  padding: 2rem 1rem 0.25rem;
+}
+
+.glow-text {
+  font-size: 2rem;
+  color: var(--accent);
+  text-shadow: 0 0 8px #ff8fd8;
+  animation: glow 2s infinite alternate;
+  margin: 0;
+  transition: opacity 0.4s ease;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 8px #ff8fd8; }
+  to   { text-shadow: 0 0 20px var(--accent); }
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: #6e426e;
+  margin-top: 0.4rem;
+}
+
+/* spin text under header */
+.spin-text {
+  margin-top: 0.6rem;
+  color: #ff3e7a;
+  font-weight: 600;
+  opacity: 0.95;
+  transition: transform 0.6s ease, opacity 0.4s ease;
+  display: inline-block;
+}
+
+/* CTA card */
+.cta-card {
+  background: #fff;
+  border-radius: 1.5rem;
+  margin: 1.5rem auto;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 6px 30px rgba(255, 175, 240, 0.12);
+  max-width: 640px;
+  text-align: center;
+}
+
+.dopamine-btn {
+  background-color: var(--accent);
+  color: white;
+  padding: 1rem;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.05rem;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(.2,.9,.3,1), box-shadow 0.18s;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  will-change: transform;
+}
+
+/* CTA hover pulse (soft) */
+.dopamine-btn:hover {
+  background-color: var(--accent-dark);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(255, 20, 147, 0.12);
+}
+
+/* Magnetic effect will use transform directly via JS */
+
+.countdown-timer {
+  text-align: center;
+  font-size: 1.15rem;
+  margin: 1rem auto;
+  color: #d10079;
+  background: #fff0fa;
+  padding: 0.8rem;
+  border-radius: 1rem;
+  max-width: 320px;
+}
+
+.options {
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.option {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 6px 28px rgba(255,182,193,0.12);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.option h3 {
+  color: #d63384;
+  font-size: 1.22rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Sticky Scroll CTA */
+.scroll-cta-hidden {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #ff4f81, #ffc0cb);
+  padding: 1rem;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(100%);
+  transition: all 0.45s cubic-bezier(.2,.9,.2,1);
+  z-index: 999;
+}
+
+.buy-button {
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.8rem 1.4rem;
+  background-color: #fff;
+  color: #e60073;
+  border: none;
+  border-radius: 50px;
+  box-shadow: 0 6px 20px rgba(255,105,180,0.18);
+  cursor: pointer;
+}
+
+/* floating tips */
+.floating-tip {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: linear-gradient(90deg,#ff6fa6,#ffb3d6);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  box-shadow: 0 8px 28px rgba(255,20,147,0.18);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: tipIn 4s forwards;
+  z-index: 1001;
+}
+@keyframes tipIn {
+  0% { opacity: 0; transform: translateY(16px) scale(.98); }
+  10% { opacity: 1; transform: translateY(0) scale(1); }
+  80% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-12px) scale(.98); }
+}
+
+/* floating emoji animation */
+.emoji-float {
+  position: fixed;
+  bottom: -40px;
+  font-size: 1.8rem;
+  pointer-events: none;
+  opacity: 0.95;
+  animation: floatUp linear forwards;
+  z-index: 1000;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-140vh) scale(.9); opacity: 0; }
+}
+
+/* spin animation for spin-text */
+.spin {
+  animation: flip 0.6s ease;
+}
+@keyframes flip {
+  0% { transform: rotateX(0); opacity: 1; }
+  50% { transform: rotateX(90deg); opacity: 0; }
+  100% { transform: rotateX(0); opacity: 1; }
+}
+
+/* small responsive tweaks */
+@media (min-width: 720px) {
+  .cta-card { max-width: 720px; }
+  .options { max-width: 720px; }
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+  font-size: 0.9rem;
+  color: #aa6499;
+}
