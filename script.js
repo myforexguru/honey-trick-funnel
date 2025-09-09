@@ -20,9 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
       greetingText.style.opacity = 1;
     }, 320);
   }
-  // initial greeting
   setGreeting(greetings[Math.floor(Math.random() * greetings.length)]);
-  // cycle every 7s
   setInterval(() => {
     const next = greetings[Math.floor(Math.random() * greetings.length)];
     setGreeting(next);
@@ -38,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "⏳ 3-Min Offer"
   ];
   const spinText = document.getElementById("spin-text");
-  const spinTarget = document.querySelectorAll('.spin-target'); // CTA inner text
+  const spinTarget = document.querySelectorAll('.spin-target');
   function spinUpdate() {
     const next = spinPhrases[Math.floor(Math.random() * spinPhrases.length)];
     if (spinText) {
@@ -48,7 +46,6 @@ document.addEventListener('DOMContentLoaded', () => {
         spinText.classList.remove('spin');
       }, 300);
     }
-    // also refresh CTA text randomly
     if (spinTarget.length) {
       spinTarget.forEach(el => {
         el.classList.add('spin');
@@ -62,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(spinUpdate, 3000);
 
   /* ===========================
-     FOMO COUNTDOWN TIMER — 3 minutes urgency
+     FOMO COUNTDOWN TIMER
      =========================== */
   let duration = 180; // seconds
   const timerText = document.getElementById("timer-text");
@@ -92,26 +89,23 @@ document.addEventListener('DOMContentLoaded', () => {
   startCountdown();
 
   /* ===========================
-     CTA BUTTON BEHAVIOR — open links (safe) + trim spaces
+     CTA BUTTON BEHAVIOR
      =========================== */
   document.querySelectorAll(".unlock-btn").forEach(button => {
     button.addEventListener("click", () => {
       const raw = button.getAttribute("data-link") || "";
       const link = raw.trim();
       if (!link) return;
-      // internal anchor
       if (link.startsWith("#")) {
         const target = document.querySelector(link);
         if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
-      // external — open with safe rel via clicking an anchor element
       try {
         const a = document.createElement('a');
         a.href = link;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
-        // set a small delay to give visual feedback
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -122,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ===========================
-     Sticky CTA ON SCROLL — uses rAF throttling
+     Sticky CTA ON SCROLL
      =========================== */
   const scrollCTA = document.getElementById("scrollReveal");
   let ticking = false;
@@ -160,42 +154,34 @@ document.addEventListener('DOMContentLoaded', () => {
     div.className = 'floating-tip';
     div.textContent = tips[Math.floor(Math.random()*tips.length)];
     document.body.appendChild(div);
-    // auto-remove after animation completes (4s)
     setTimeout(() => div.remove(), 4200);
   }
-  // show first tip shortly after load, then every 12s
   setTimeout(showTip, 4500);
   setInterval(showTip, 12000);
 
   /* ===========================
-     Floating emojis (rising) - fun visual
+     Floating emojis (rising)
      =========================== */
   const emojiPool = ["🍯","🍑","💦","🔥","🍓"];
   function floatEmoji() {
     const e = document.createElement('div');
     e.className = 'emoji-float';
     e.textContent = emojiPool[Math.floor(Math.random()*emojiPool.length)];
-    // random horizontal start
     const left = Math.random() * 85;
     e.style.left = left + 'vw';
-    // random duration for visual variety
     const dur = 7000 + Math.random()*4500;
     e.style.animationDuration = dur + 'ms';
     document.body.appendChild(e);
-    // remove after animation
     setTimeout(() => e.remove(), dur + 200);
   }
-  // burst of emojis while user is idle or periodically
   setInterval(floatEmoji, 1600);
 
   /* ===========================
      Magnetic button (desktop only)
      =========================== */
   function enableMagnetic() {
-    // apply to large buttons only (desktop)
     if (window.innerWidth < 720) return;
     document.querySelectorAll('.dopamine-btn').forEach(btn => {
-      // avoid stacking transforms by resetting on mouseleave
       btn.addEventListener('mousemove', (ev) => {
         const rect = btn.getBoundingClientRect();
         const x = ev.clientX - rect.left - rect.width / 2;
@@ -208,13 +194,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   enableMagnetic();
-  window.addEventListener('resize', () => {
-    // re-enable or disable based on size
-    enableMagnetic();
-  });
+  window.addEventListener('resize', enableMagnetic);
 
   /* ===========================
-     Small UX niceties: button click visual
+     Button click visual feedback
      =========================== */
   document.querySelectorAll('.dopamine-btn').forEach(b => {
     b.addEventListener('mousedown', () => {
@@ -226,12 +209,48 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ===========================
-     Accessibility: keyboard support for unlock buttons
+     Accessibility
      =========================== */
   document.querySelectorAll('.unlock-btn').forEach(btn => {
     btn.addEventListener('keyup', (e) => {
       if (e.key === 'Enter' || e.key === ' ') btn.click();
     });
   });
+
+  /* ===========================
+     🌍 GEO-BASED PRICING + LINKS
+     =========================== */
+  fetch("https://ipapi.co/json/")
+    .then(res => res.json())
+    .then(data => {
+      const country = data.country_name || "";
+      const isNigeria = country === "Nigeria";
+
+      const buttons = document.querySelectorAll(".unlock-btn");
+      if (!buttons.length) return;
+
+      if (isNigeria) {
+        // 🇳🇬 Local Naira pricing
+        buttons[0].textContent = "₦7,999 – Get Guide";
+        buttons[0].setAttribute("data-link", "https://selar.com/77946u9393");
+
+        buttons[1].textContent = "₦11,999 – Full Visuals";
+        buttons[1].setAttribute("data-link", "https://selar.com/11e3r578ww");
+
+        buttons[2].textContent = "₦14,999 – Ultimate Experience";
+        buttons[2].setAttribute("data-link", "https://selar.com/cb16w0m1ol");
+      } else {
+        // 🌎 Default International pricing (USD style)
+        buttons[0].textContent = "$12 – Get Guide";
+        buttons[0].setAttribute("data-link", "https://selar.com/us-guide");
+
+        buttons[1].textContent = "$18 – Full Visuals";
+        buttons[1].setAttribute("data-link", "https://selar.com/us-visuals");
+
+        buttons[2].textContent = "$25 – Ultimate Experience";
+        buttons[2].setAttribute("data-link", "https://selar.com/us-ultimate");
+      }
+    })
+    .catch(err => console.error("Geo pricing failed:", err));
 
 }); // end DOMContentLoaded
